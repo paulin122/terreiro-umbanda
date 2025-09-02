@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Controle de Estoque - Terreiro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen">
+  <header class="bg-white shadow">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+      <h1 class="text-xl font-bold">Terreiro - Controle de Materiais</h1>
+      <nav class="space-x-4">
+        <a href="{{ url_for('index') }}" class="text-slate-700 hover:text-sky-600">Estoque</a>
+        <a href="{{ url_for('historico') }}" class="text-slate-700 hover:text-sky-600">Histórico</a>
+        <a href="{{ url_for('relatorio') }}" class="text-slate-700 hover:text-sky-600">Relatório</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-6">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="space-y-2 mb-4">
+          {% for category, msg in messages %}
+            <div class="p-3 rounded {{ 'bg-green-100 text-green-800' if category=='success' else ('bg-yellow-100 text-yellow-800' if category=='info' else 'bg-red-100 text-red-800') }}">
+              {{ msg }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

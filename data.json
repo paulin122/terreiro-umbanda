@@ -1,0 +1,35 @@
+{
+  "next_id": 3,
+  "materiais": {
+    "1": {
+      "id": 1,
+      "nome": "charuto",
+      "quantidade": 12979.0,
+      "unidade": "23"
+    },
+    "2": {
+      "id": 2,
+      "nome": "cachaça",
+      "quantidade": 0.0,
+      "unidade": "20L"
+    }
+  },
+  "movimentos": [
+    {
+      "id": 1,
+      "material_id": 1,
+      "tipo": "entrada",
+      "quantidade": 12983.0,
+      "data_iso": "2025-09-02T15:55:08.806175",
+      "observacao": "132"
+    },
+    {
+      "id": 2,
+      "material_id": 1,
+      "tipo": "saida",
+      "quantidade": 4.0,
+      "data_iso": "2025-09-02T15:55:22.622980",
+      "observacao": ""
+    }
+  ]
+}

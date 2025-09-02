@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid md:grid-cols-2 gap-6">
+  <section class="bg-white p-6 rounded shadow">
+    <h2 class="text-lg font-semibold mb-4">Adicionar Material</h2>
+    <form action="{{ url_for('adicionar_material') }}" method="post" class="space-y-3">
+      <input name="nome" placeholder="Nome do material" class="w-full border rounded px-3 py-2" required>
+      <input name="unidade" placeholder="Unidade (ex: un, litros, kg)" class="w-full border rounded px-3 py-2">
+      <button class="bg-sky-600 text-white px-4 py-2 rounded">Adicionar</button>
+    </form>
+  </section>
+
+  <section class="bg-white p-6 rounded shadow">
+    <h2 class="text-lg font-semibold mb-4">Estoque Atual</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full table-auto">
+        <thead>
+          <tr class="text-left text-sm text-slate-600">
+            <th class="p-2">Material</th>
+            <th class="p-2">Quantidade</th>
+            <th class="p-2">Unidade</th>
+            <th class="p-2">Movimentar</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in materiais %}
+          <tr class="border-t">
+            <td class="p-2">{{ m.nome }}</td>
+            <td class="p-2">{{ "%.4g"|format(m.quantidade) }}</td>
+            <td class="p-2">{{ m.unidade }}</td>
+            <td class="p-2">
+              <form action="{{ url_for('movimento', material_id=m.id) }}" method="post" class="flex gap-2">
+                <select name="tipo" class="border px-2 py-1 rounded">
+                  <option value="entrada">Entrada</option>
+                  <option value="saida">Saída</option>
+                </select>
+                <input name="quantidade" type="number" step="0.01" placeholder="Qtde" class="w-24 border px-2 py-1 rounded" required>
+                <input name="observacao" placeholder="Observação" class="border px-2 py-1 rounded">
+                <button class="bg-sky-600 text-white px-3 py-1 rounded">OK</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td class="p-2" colspan="4">Nenhum material cadastrado.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

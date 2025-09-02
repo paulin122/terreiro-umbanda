@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="bg-white p-6 rounded shadow">
+  <h2 class="text-lg font-semibold mb-4">Histórico de Movimentações</h2>
+  <div class="overflow-x-auto">
+    <table class="w-full table-auto">
+      <thead>
+        <tr class="text-left text-sm text-slate-600">
+          <th class="p-2">Data</th>
+          <th class="p-2">Material</th>
+          <th class="p-2">Tipo</th>
+          <th class="p-2">Quantidade</th>
+          <th class="p-2">Observação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in movimentos %}
+        <tr class="border-t">
+          <td class="p-2">{{ m.data }}</td>
+          <td class="p-2">{{ m.material }}</td>
+          <td class="p-2">{{ m.tipo }}</td>
+          <td class="p-2">{{ m.quantidade }}</td>
+          <td class="p-2">{{ m.observacao }}</td>
+        </tr>
+        {% else %}
+        <tr><td class="p-2" colspan="5">Nenhuma movimentação.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
